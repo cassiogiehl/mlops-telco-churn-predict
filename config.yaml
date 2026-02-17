@@ -1,0 +1,6 @@
+jobs:
+  api_to_raw:
+    url: https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+    raw_path: data/raw/telco-customer-churn
+  raw_to_curated:
+    curated_path: data/curated/telco-customer-churn
