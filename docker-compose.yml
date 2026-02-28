@@ -1,0 +1,30 @@
+version: '3.8'
+services:
+  db:
+    image: postgres:15
+    environment:
+      - POSTGRES_USER=mlflow
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=mlflowdb
+    ports:
+      - "5432:5432"
+
+  s3:
+    image: minio/minio
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      - MINIO_ROOT_USER=admin
+      - MINIO_ROOT_PASSWORD=password123
+    command: server /data --console-address ":9001"
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow
+    ports:
+      - "5000:5000"
+    command: >
+      mlflow server 
+      --backend-store-uri postgresql://mlflow:password@db:5432/mlflowdb
+      --default-artifact-root s3://mlflow-artifacts/
+      --host 0.0.0.0
