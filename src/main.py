@@ -1,5 +1,5 @@
-from data_pipeline import DataPipeline
-from trainer import train_model
+from .data_pipeline import DataPipeline
+from .trainer import train_model
 
 
 if __name__ == "__main__":

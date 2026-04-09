@@ -5,11 +5,12 @@ Treino simples de modelo de churn com MLOps via MLflow.
 ## Estrutura do projeto
 
 ```
-config.py          → Config.from_env(): lê variáveis de ambiente do MLflow
-config.yaml        → paths da pipeline de dados
-data_pipeline.py   → DataPipeline: download e curadoria do CSV
-trainer.py         → train_model(): treino, logging e promoção para Production
-main.py            → entry point: executa a pipeline e dispara os treinos
+config.yaml          → paths da pipeline de dados
+src/
+  config.py          → Config.from_env(): lê variáveis de ambiente do MLflow
+  data_pipeline.py   → DataPipeline: download e curadoria do CSV
+  trainer.py         → train_model(): treino, logging e promoção para Production
+  main.py            → entry point: executa a pipeline e dispara os treinos
 ```
 
 ## Configuração
@@ -56,7 +57,7 @@ pip install -r requirements.txt
 3) Execute o treinamento:
 
 ```bash
-python main.py
+python -m src.main
 ```
 
 O `main.py` executa a pipeline de dados uma vez e depois treina **4 variantes** do modelo (`RandomForestClassifier`) com combinações diferentes de `n_estimators` e `max_depth`, promovendo para `Production` apenas a que superar a acurácia atual.

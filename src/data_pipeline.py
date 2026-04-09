@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from config import load_config
+from .config import load_config
 
 _FILENAME = "Telco-Customer-Churn.csv"
 

@@ -8,7 +8,7 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, recall_score
 from sklearn.model_selection import train_test_split
 
-from config import Config
+from .config import Config
 
 _TAG_KEY = "environment"
 _TAG_PRODUCTION = "production"
