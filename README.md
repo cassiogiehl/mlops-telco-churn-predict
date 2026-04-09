@@ -21,10 +21,12 @@ Crie um arquivo `.env` com:
 ```dotenv
 MLFLOW_TRACKING_URI=http://127.0.0.1:5000
 MLFLOW_EXPERIMENT_NAME=Customer_Churn_Experiment
+MLFLOW_MODEL_NAME=CustomerChurnModel
 ```
 
 - `MLFLOW_TRACKING_URI`: URL do seu tracking server do MLflow.
 - `MLFLOW_EXPERIMENT_NAME`: nome do experimento onde as runs serão criadas (se não existir, o MLflow cria).
+- `MLFLOW_MODEL_NAME`: nome do modelo no **Model Registry**. Após cada treino, o modelo é automaticamente registrado e promovido para o stage `Production`. Versões anteriores em `Production` são arquivadas automaticamente.
 
 > Dica: existe um `.env.example` para usar como base.
 
@@ -57,3 +59,12 @@ Após executar o `main.py`, na UI do MLflow você deve ver:
   - **Params**: `n_estimators` e `max_depth`
   - **Metrics**: `accuracy` e `recall`
   - **Artifacts**: um artifact `model/` com o modelo salvo via `mlflow.sklearn.log_model`.
+- Na aba **Models** do MLflow UI, o modelo registrado com o nome `MLFLOW_MODEL_NAME` (padrão: `CustomerChurnModel`) com a versão mais recente no stage `Production`.
+
+## Carregar o modelo de produção
+
+```python
+import mlflow.sklearn
+
+model = mlflow.sklearn.load_model("models:/CustomerChurnModel/Production")
+```
