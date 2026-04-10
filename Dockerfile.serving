@@ -1,0 +1,32 @@
+# ── Dockerfile.serving ─────────────────────────────────────────────────────
+# Step 3 da esteira: expõe o modelo em Production via FastAPI + Uvicorn.
+# Carrega o modelo diretamente do MLflow Tracking Server em runtime.
+#
+# Variáveis de ambiente necessárias:
+#   MLFLOW_TRACKING_URI  → URL do MLflow server (padrão: http://host.docker.internal:5000)
+#   MLFLOW_MODEL_NAME    → Nome do modelo       (padrão: CustomerChurnModel)
+# ───────────────────────────────────────────────────────────────────────────
+FROM python:3.11-slim
+
+LABEL maintainer="mlops-telco" \
+      stage="serving" \
+      description="Serve o modelo via FastAPI + Uvicorn"
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY src/ ./src/
+
+ENV MLFLOW_TRACKING_URI=http://host.docker.internal:5000 \
+    MLFLOW_MODEL_NAME=CustomerChurnModel \
+    PORT=8000
+
+EXPOSE 8000
+
+# Uvicorn: reload desabilitado em produção; workers=1 para facilitar debug
+CMD ["uvicorn", "src.api:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
+
+
+

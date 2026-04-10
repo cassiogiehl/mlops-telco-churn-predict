@@ -1,0 +1,33 @@
+# ── Dockerfile.pipeline ────────────────────────────────────────────────────
+# Step 1+2 da esteira: executa src/main.py que já encapsula
+#   - DataPipeline (api_to_raw + raw_to_curated)
+#   - train_model  (múltiplas rodadas de RandomForest + promoção no MLflow)
+#
+# Variáveis de ambiente:
+#   MLFLOW_TRACKING_URI     → URL do MLflow server (padrão: host.docker.internal:5000)
+#   MLFLOW_EXPERIMENT_NAME  → Nome do experimento
+#   MLFLOW_MODEL_NAME       → Nome do modelo registrado
+# ───────────────────────────────────────────────────────────────────────────
+FROM python:3.11-slim
+
+LABEL maintainer="mlops-telco" \
+      stage="pipeline" \
+      description="Data pipeline + treinamento do modelo"
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY config.yaml .
+COPY src/ ./src/
+
+ENV MLFLOW_TRACKING_URI=http://host.docker.internal:5000 \
+    MLFLOW_EXPERIMENT_NAME=Customer_Churn_Experiment \
+    MLFLOW_MODEL_NAME=CustomerChurnModel
+
+VOLUME ["/app/data"]
+
+# Usa o main.py já existente — sem scripts extras
+CMD ["python", "-m", "src.main"]
+

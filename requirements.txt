@@ -4,5 +4,6 @@ mlflow
 pyyaml
 python-dotenv
 fastapi
+uvicorn[standard]
 httpx
 pytest

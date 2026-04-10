@@ -1,0 +1,38 @@
+# ── .dockerignore ──────────────────────────────────────────────────────────
+# Exclui arquivos desnecessários do contexto de build para acelerar os builds.
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# Ambientes virtuais
+.venv/
+venv/
+env/
+
+# Dados locais (gerados em runtime pelo data-pipeline)
+data/
+
+# Artefatos do MLflow (gerados em runtime)
+mlruns/
+
+# Testes
+tests/
+
+# Configurações de IDE e OS
+.idea/
+.vscode/
+*.DS_Store
+.git/
+.gitignore
+
+# Arquivos de ambiente
+.env
+.env.*
+
+# Documentação
+*.md
+
